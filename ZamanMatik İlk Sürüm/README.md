@@ -16,7 +16,7 @@ bulunur.
 
 GitHub'dan indirdiğiniz kaynak kod klasöründe `ZamanMatik.exe` bulunmaz.
 Bu klasörde `main.py` ile çalışabilirsiniz. EXE yalnızca Windows derlemesi
-sonrasında `dist/ZamanMatik/` altında oluşur.
+sonrasında `dist/ZamanMatik.exe` olarak oluşur.
 
 Uygulamayı çalıştırmak ve Windows paketini oluşturmak için gereken bağımlılıkları birlikte kurun:
 
@@ -34,7 +34,7 @@ python main.py
 
 - `main.py`: uygulama giriş noktası
 - `ZamanMatik.spec`: PyInstaller derleme ayarları, simge ve lisans dosyaları
-- `build_release.py`: dağıtım ZIP'ini hazırlayan betik
+- `build_release.py`: lisans bildirimlerini içeren tek EXE'yi hazırlayan betik
 - `ui/`: arayüz bileşenleri ve ana pencere
 - `logic/`: zamanaşımı hesaplama mantığı
 - `models/`: veri modelleri
@@ -61,19 +61,20 @@ Güvenliğiniz açısından uygulamayı yalnızca resmî internet sitesinden ind
 
 ## Hazır Windows paketini kullanma
 
-Bu adım yalnızca hazır `ZamanMatik-1.4-Windows.zip` paketini indirdiyseniz
-geçerlidir. ZIP'in tamamını çıkarın ve `ZamanMatik/ZamanMatik.exe` dosyasını
-çalıştırın. EXE'yi yanındaki klasörlerden ayırmayın.
+`ZamanMatik.exe` dosyasına çift tıklayın. Kurulum veya EXE'nin yanında ayrı
+bir DLL klasörü gerekmez. Uygulama çalışırken bileşenler geçici klasöre açılır.
 
-Uygulamanın bu derlemeye ait kaynakları `kaynak` klasöründedir.
+**Seçenekler > Lisans** ekranında lisans metinlerini okuyabilir ve
+[ZamanMatik kaynak koduna](https://github.com/cezateknik/zmnmtk) ulaşabilirsiniz.
+Kaynak kod arşivi EXE'ye gömülmez.
+
 [Qt 5.15.2, PyQt5 5.15.11 ve PyQt5-sip 12.20.2 kaynaklarını ücretsiz indirin](https://github.com/cezateknik/zmnmtk/releases/tag/qt-pyqt5-5.15.2-kaynak).
-Bu bağlantı EXE değil, kitaplıkların kaynak kodlarını içerir. Diğer paketlenmiş
-kaynak arşivleri `kaynak/upstream` içindedir.
 
-Qt'yi değiştirmek için uygulamayı kapatın ve paket klasörünün bir kopyasını
-alın. Kopyada `_internal/PyQt5/Qt5/bin` altındaki Qt DLL'lerini ve gerekirse
-`_internal/PyQt5/Qt5/plugins` içindeki eklentileri uyumlu Windows x64
-derlemeleriyle değiştirin. Kopyadaki EXE'yi yeniden çalıştırın.
+Qt'yi değiştirmek için GitHub'dan ilgili sürümün kaynak kodunu indirin ve aşağıdaki sanal ortamı hazırlayın.
+Derlemeden önce sanal ortamdaki `Lib/site-packages/PyQt5/Qt5/bin` altında
+bulunan Qt DLL'lerini ve gerekirse `Qt5/plugins` içindeki eklentileri uyumlu
+Windows x64 derlemeleriyle değiştirin. Yerel test komutuyla yeni EXE'yi
+oluşturup çalıştırın.
 
 ## Yeniden derleme
 
@@ -92,35 +93,32 @@ Ortamı hazırladıktan sonra amacınıza göre aşağıdaki iki komuttan **biri
 Her iki komut da proje kökündeki `ZamanMatik.spec` dosyasını kullanır.
 `build` ve `dist` klasörlerini temizleseniz bile bu dosya korunur.
 
-**Yerel test:** Yalnızca uygulama klasörünü oluşturmak için:
+**Yerel test:** Tek EXE oluşturmak için:
 
 ```powershell
 & "$venv\Scripts\python.exe" -m PyInstaller ZamanMatik.spec
 ```
 
-`dist\ZamanMatik\ZamanMatik.exe` dosyasını kendi klasöründen çalıştırın.
-Bu çıktı, dağıtım için gereken tüm kaynakları ve lisans bildirimlerini içermez.
+`dist\ZamanMatik.exe` dosyasını çalıştırın.
+Bu çıktı, dağıtım için gereken tüm lisans bildirimlerini içermez.
 
-**Dağıtım:** Uygulamayı derlemek, kaynak kodunu, `ZamanMatik.spec` dosyasını
-ve ek lisans bildirimlerini ZIP paketine dahil etmek için:
+**Dağıtım:** Ek lisans metinlerini de içeren tek EXE oluşturmak için:
 
 ```powershell
 & "$venv\Scripts\python.exe" build_release.py
 ```
 
 Qt eklentilerinin bulunabilmesi için sanal ortam yolunda Türkçe karakter
-kullanmamak gerekir. Paketleme betiği `sources.json` içindeki arşivleri önce `upstream` içinde
-arar. Eksik arşivleri indirir, SHA-256 değerlerini kontrol eder ve
-`dist/ZamanMatik-1.4-Windows.zip` oluşturur. GitHub yayını doğrulanırsa Qt,
-PyQt5 ve PyQt5-sip kaynaklarını ZIP'e tekrar eklemez. Yayın doğrulanamazsa
-bu arşivleri de pakette tutar.
+kullanmamak gerekir. Paketleme betiği lisans bildirimleri için gereken Qt ve PyQt5
+arşivlerini önce `upstream` klasöründe arar. Eksikleri `build/sources` altına
+indirir, SHA-256 değerlerini doğrular ve `dist/ZamanMatik.exe` oluşturur.
 
-Windows ZIP'ini yayımlarken indirme bağlantısının yanına şu bağlantıyı da ekleyin:
+EXE'yi yayımlarken indirme bağlantısının yanına aynı sürümün kaynak koduna
+ait kalıcı GitHub bağlantısını ve şu bağlantıyı ekleyin:
 [ZamanMatik 1.4 için Qt, PyQt5 ve PyQt5-sip kaynak kodları (ücretsiz)](https://github.com/cezateknik/zmnmtk/releases/tag/qt-pyqt5-5.15.2-kaynak).
 
 Yeniden derlemeden önce eski
 çıktıyı ayrı bir klasöre taşıyın. Sürüm değişikliğinde bağımlılıkları,
 kaynak arşivlerini ve ilgili lisansları birlikte güncelleyin.
 
-29.12.2026 tarihli düzenlemede lisans bildirimleri yenilendi. Kaynaklar ve
-değiştirilebilir Qt kitaplıkları Windows paketine eklendi.
+29.12.2026 tarihli düzenlemede lisans bildirimleri yenilendi.

@@ -3,7 +3,7 @@
 ZamanMatik uygulama kodunun lisansı GNU GPLv3'tür. Aşağıdaki bileşenlerin
 telif hakları kendi sahiplerine aittir. Bu liste Windows paketini kapsar.
 GNU GPLv3 metni [LICENSE](LICENSE) dosyasındadır. Diğer lisans metinleri
-ve telif bildirimleri paketin `licenses` klasöründedir.
+ve telif bildirimleri Windows sürümünde EXE içine gömülüdür.
 Uygulamada **Seçenekler > Lisans** listesinden de okunabilir.
 
 | Bileşen | Lisans veya bildirim |
@@ -39,10 +39,10 @@ Qt modüllerinin kendi kaynaklarındaki diğer bildirimler de geçerlidir.
 - [PyQt5 5.15.11 (tar.gz)](https://github.com/cezateknik/zmnmtk/releases/download/qt-pyqt5-5.15.2-kaynak/PyQt5-5.15.11.tar.gz)
 - [PyQt5-sip 12.20.2 (tar.gz)](https://github.com/cezateknik/zmnmtk/releases/download/qt-pyqt5-5.15.2-kaynak/pyqt5_sip-12.20.2.tar.gz)
 
-Windows paketinde ZamanMatik'in kaynak kodu ve derleme talimatları `kaynak`,
-diğer paketlenmiş kaynak arşivleri `kaynak/upstream` klasöründedir.
-Derlemede kullanılan Qt alt modüllerinin ve Python bağımlılıklarının adresleri
-ve SHA-256 değerleri `kaynak/sources.json` dosyasındadır.
+ZamanMatik kaynak koduna ve derleme talimatlarına
+[GitHub deposundan](https://github.com/cezateknik/zmnmtk) ulaşabilirsiniz.
+Qt alt modüllerinin ve Python bağımlılıklarının kaynak arşivi adresleri
+ve SHA-256 değerleri depodaki `sources.json` dosyasındadır.
 
 ## Diğer bilgiler
 

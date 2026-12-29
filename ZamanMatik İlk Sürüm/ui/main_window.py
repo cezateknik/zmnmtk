@@ -675,16 +675,13 @@ class LicenseDialog(QDialog):
             <p>{DOWNLOAD_ADVICE}</p>
             <h3>Kaynak kod ve bileşenler</h3>
             <p><a href="{GITHUB_URL}">GitHub üzerinde ZamanMatik kaynak kodu</a></p>
-            <p>Windows paketinde bu sürümün kaynakları ve derleme talimatları
-            <b>kaynak</b> klasöründedir.</p>
             <p>Arayüz <a href="https://www.riverbankcomputing.com/software/pyqt/intro/">PyQt5</a>
             (GPLv3) ve <a href="https://www.qt.io/development/open-source-lgpl-obligations">Qt 5</a>
             temel kitaplıklarını (LGPLv3) kullanır. Qt WebGL eklentisi GPLv3 kapsamında dağıtılır.
             Qt kitaplıklarını değiştirebilir ve yeniden bağlayabilirsiniz.</p>
             <p>Yukarıdaki listeden lisans metinlerini ve üçüncü taraf bildirimlerini okuyabilirsiniz.</p>
         """
-        root = (Path(sys.executable).parent if getattr(sys, "frozen", False)
-                else Path(__file__).resolve().parents[1])
+        root = Path(__file__).resolve().parents[1]
         documents = {
             "GNU GPLv3": root / "LICENSE",
             "Üçüncü taraf bildirimleri": root / "THIRD_PARTY.md",
