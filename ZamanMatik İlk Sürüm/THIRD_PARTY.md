@@ -31,9 +31,22 @@ değiştirebilir, yeniden bağlayabilir ve bu değişikliklerde hata ayıklamak
 amacıyla tersine mühendislik yapabilirsiniz. Adımlar README.md içindedir.
 Qt modüllerinin kendi kaynaklarındaki diğer bildirimler de geçerlidir.
 
-Qt, PyQt5, SIP, certifi ve diğer Python bağımlılıklarının kaynak arşivleri
-Windows paketinin `kaynak/upstream` klasöründedir. Arşiv adresleri ve SHA-256
-değerleri `sources.json` dosyasında yer alır. Bu paket, sistemde varsa
+## ZamanMatik 1.4 için kaynak kodları
+
+[GitHub Releases](https://github.com/cezateknik/zmnmtk/releases/tag/qt-pyqt5-5.15.2-kaynak) üzerinden aşağıdaki kaynak arşivlerini ücretsiz indirebilirsiniz:
+
+- [Qt 5.15.2 (tüm modüller, tar.xz)](https://github.com/cezateknik/zmnmtk/releases/download/qt-pyqt5-5.15.2-kaynak/qt-everywhere-src-5.15.2.tar.xz)
+- [PyQt5 5.15.11 (tar.gz)](https://github.com/cezateknik/zmnmtk/releases/download/qt-pyqt5-5.15.2-kaynak/PyQt5-5.15.11.tar.gz)
+- [PyQt5-sip 12.20.2 (tar.gz)](https://github.com/cezateknik/zmnmtk/releases/download/qt-pyqt5-5.15.2-kaynak/pyqt5_sip-12.20.2.tar.gz)
+
+Windows paketinde ZamanMatik'in kaynak kodu ve derleme talimatları `kaynak`,
+diğer paketlenmiş kaynak arşivleri `kaynak/upstream` klasöründedir.
+Derlemede kullanılan Qt alt modüllerinin ve Python bağımlılıklarının adresleri
+ve SHA-256 değerleri `kaynak/sources.json` dosyasındadır.
+
+## Diğer bilgiler
+
+Bu paket, sistemde varsa
 kullanılabilen winshell ve win32com modüllerini içermez. Windows sistem
 bileşenleri ve Microsoft çalışma zamanı dosyaları kendi koşullarına tabidir.
 

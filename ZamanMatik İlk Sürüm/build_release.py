@@ -1,4 +1,4 @@
-"""Build the Windows folder and a self-contained redistribution ZIP."""
+"""Build the Windows folder and redistribution ZIP."""
 import hashlib
 from importlib import metadata
 import json
@@ -16,6 +16,38 @@ DIST = ROOT / "dist"
 APP = DIST / "ZamanMatik"
 SOURCE = APP / "kaynak"
 LICENSES = APP / "licenses"
+RELEASE_API = "https://api.github.com/repos/cezateknik/zmnmtk/releases/tags/qt-pyqt5-5.15.2-kaynak"
+RELEASE_SOURCES = {
+    "qt-everywhere-src-5.15.2.tar.xz":
+        "sha256:3a530d1b243b5dec00bc54937455471aaa3e56849d2593edb8ded07228202240",
+    "PyQt5-5.15.11.tar.gz":
+        "sha256:fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52",
+    "pyqt5_sip-12.20.2.tar.gz":
+        "sha256:c62db22bf7ef3a82e196f01276e103523128b3ebbd5c8240811cb4bc4d609aee",
+}
+
+
+def published_sources():
+    # Keep the local copies if anonymous access or any asset check fails.
+    try:
+        response = subprocess.check_output([
+            "curl.exe", "--proto", "=https", "--fail", "--silent", "--show-error",
+            "--max-time", "20", RELEASE_API,
+        ])
+        release = json.loads(response)
+        available = {a["name"]: a.get("digest") for a in release["assets"]
+                     if a["state"] == "uploaded"}
+        if not release["draft"] and RELEASE_SOURCES.items() <= available.items():
+            return True
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError):
+        pass
+    print("GitHub release not verified; including all source archives in ZIP.")
+    return False
+
+
+def hosted_archive(path):
+    # The full Qt source release covers the individual 5.15.2 modules.
+    return path.name in RELEASE_SOURCES or path.match("qt*-everywhere-src-5.15.2.tar.xz")
 
 
 def source_archives():
@@ -93,8 +125,10 @@ def build():
     archives = list(source_archives())
     subprocess.run([sys.executable, "-m", "PyInstaller", str(SPEC)], cwd=ROOT, check=True)
     (SOURCE / "upstream").mkdir(parents=True)
+    hosted = published_sources()
     for path in archives:
-        shutil.copyfile(path, SOURCE / "upstream" / path.name)
+        if not (hosted and hosted_archive(path)):
+            shutil.copyfile(path, SOURCE / "upstream" / path.name)
     for name in ("main.py", SPEC.name, "build_release.py", "sources.json", "requirements.txt",
                  "README.md", "LICENSE", "THIRD_PARTY.md", "assets/icon.ico"):
         (SOURCE / name).parent.mkdir(parents=True, exist_ok=True)
