@@ -1,0 +1,31 @@
+name: ZamanMatik 1.4 kaynak arşivleri
+on:
+  push:
+    branches: ['yayin/qt-pyqt5-5.15.2-kaynak']
+    paths: ['.github/workflows/qt-kaynak.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Kaynakları indir ve SHA-256 değerlerini doğrula
+        shell: bash
+        run: |
+          set -eu
+          curl --proto '=https' -fsSL --retry 3 -O 'https://download.qt.io/archive/qt/5.15/5.15.2/single/qt-everywhere-src-5.15.2.tar.xz' || curl --proto '=https' -fsSL --retry 3 -O 'https://github.com/cezateknik/Czmtk/releases/download/qt-pyqt5-5.15.2-kaynak/qt-everywhere-src-5.15.2.tar.xz'
+          echo '3a530d1b243b5dec00bc54937455471aaa3e56849d2593edb8ded07228202240  qt-everywhere-src-5.15.2.tar.xz' | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 -O 'https://files.pythonhosted.org/packages/0e/07/c9ed0bd428df6f87183fca565a79fee19fa7c88c7f00a7f011ab4379e77a/PyQt5-5.15.11.tar.gz'
+          echo 'fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52  PyQt5-5.15.11.tar.gz' | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 -O 'https://files.pythonhosted.org/packages/be/49/f42cbe1c9c2763ef2c46c89971d72741fe948cb0e77cde01f1eaf2e67782/pyqt5_sip-12.20.2.tar.gz'
+          echo 'c62db22bf7ef3a82e196f01276e103523128b3ebbd5c8240811cb4bc4d609aee  pyqt5_sip-12.20.2.tar.gz' | sha256sum -c -
+      - name: Yalnızca doğrulanan kaynak arşivlerini yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create qt-pyqt5-5.15.2-kaynak \
+            --repo cezateknik/zmnmtk --target 8131064e024922143c401f00a69e34111988d4ee --latest=false \
+            --title 'ZamanMatik 1.4: Qt 5.15.2, PyQt5 5.15.11 ve PyQt5-sip 12.20.2 kaynak kodları' \
+            --notes 'ZamanMatik 1.4 Windows sürümünde kullanılan bileşenlerin kaynak arşivleridir. Bu yayın Windows uygulamasını veya EXE dosyasını içermez.' \
+            qt-everywhere-src-5.15.2.tar.xz PyQt5-5.15.11.tar.gz pyqt5_sip-12.20.2.tar.gz
